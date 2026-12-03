@@ -82,8 +82,8 @@ const AUTO_ADVANCE_MS = 1600
 function BrandMark() {
   return (
     <div className="text-center text-white">
-      <img src="/logo.png" alt="Vibe" className="mx-auto block h-16 w-16 animate-splashPop object-contain rounded-2xl" />
-      <h1 className="mt-4 animate-splashFadeUp text-[28px] font-extrabold tracking-tight" style={{ animationDelay: '150ms' }}>Vibe</h1>
+      <img src="/logo.png" alt="The Benching" className="mx-auto block h-16 w-16 animate-splashPop object-contain rounded-2xl" />
+      <h1 className="mt-4 animate-splashFadeUp text-[28px] font-extrabold tracking-tight" style={{ animationDelay: '150ms' }}>The Benching</h1>
       <p className="mt-1 animate-splashFadeUp text-[14px] text-white/60" style={{ animationDelay: '300ms' }}>Real conversations with creators</p>
     </div>
   )
@@ -337,7 +337,7 @@ export function ProfileSetup() {
     if (!dob) { setError('Enter your date of birth'); return }
     const age = ageFromDob(dob)
     if (age == null || age < MIN_AGE) {
-      setError(`You must be at least ${MIN_AGE} years old to use Vibe.`)
+      setError(`You must be at least ${MIN_AGE} years old to use The Benching.`)
       return
     }
     setBusy(true)
@@ -377,7 +377,7 @@ export function ProfileSetup() {
         onChange={(e) => setDob(e.target.value)}
         className="mt-2 flex w-full items-center justify-between rounded-xl border border-line bg-canvas px-4 py-3 text-[15px] outline-none"
       />
-      <p className="mt-3 text-[12px] leading-relaxed text-subtle">You must be {MIN_AGE}+ to use Vibe. Your date of birth is never shown on your public profile.</p>
+      <p className="mt-3 text-[12px] leading-relaxed text-subtle">You must be {MIN_AGE}+ to use The Benching. Your date of birth is never shown on your public profile.</p>
       <ErrorText error={error} />
       <Button className="mt-5 w-full py-3" onClick={submit} disabled={busy}>
         {busy ? <Loader2 size={16} className="animate-spin" /> : null} Continue <ChevronRight size={16} />
@@ -431,7 +431,7 @@ export function AccessConfirmed() {
             : error
               ? error
               : denied
-                ? `You must be ${MIN_AGE} or older to use Vibe. This account does not meet that requirement, so it can't continue.`
+                ? `You must be ${MIN_AGE} or older to use The Benching. This account does not meet that requirement, so it can't continue.`
                 : 'Your date of birth meets the eligibility requirement for this platform. No further action is needed.'}
         </p>
         {!busy && !error && verified && (
@@ -448,7 +448,7 @@ export function AccessConfirmed() {
           {loggingOut ? <Loader2 size={16} className="animate-spin" /> : null} Log out
         </Button>
       ) : (
-        <Button className="w-full py-3.5" disabled={busy} onClick={() => nav('/')}>Continue to Vibe</Button>
+        <Button className="w-full py-3.5" disabled={busy} onClick={() => nav('/')}>Continue to The Benching</Button>
       )}
     </Page>
   )

@@ -192,8 +192,8 @@ export default function AppShell({ children }) {
 function Brand() {
   return (
     <NavLink to="/" className="flex items-center gap-2 px-2">
-      <img src="/logo.png" alt="Vibe" className="h-8 w-8 rounded-lg object-contain" />
-      <span className="text-[16px] font-extrabold tracking-tight text-ink">Vibe</span>
+      <img src="/logo.png" alt="The Benching" className="h-8 w-8 rounded-lg object-contain" />
+      <span className="text-[16px] font-extrabold tracking-tight text-ink">The Benching</span>
     </NavLink>
   )
 }

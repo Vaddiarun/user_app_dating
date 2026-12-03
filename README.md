@@ -1,4 +1,4 @@
-# Vibe — Web App (React + Tailwind CSS)
+# The Benching — Web App (React + Tailwind CSS)
 
 A **desktop web app** for a creator video-call / chat / live platform. Single-page
 React app with a sidebar shell, client-side routing, and a global auth/profile

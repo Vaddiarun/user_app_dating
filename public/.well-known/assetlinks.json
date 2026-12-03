@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.thebenching.app",
+      "sha256_cert_fingerprints": ["52:B5:50:95:0A:82:87:92:AE:A1:73:74:BE:BB:34:67:2E:E8:0C:1C:5F:FC:7C:9F:F3:53:0B:56:82:0B:3D:C3"]
+    }
+  }
+]

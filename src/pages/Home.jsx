@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Phone, Video, MessageSquare, Image as ImageIcon, Users, Coins, RotateCw } from 'lucide-react'
+import { createPortal } from 'react-dom'
+import {
+  Phone, Video, MessageSquare, Image as ImageIcon, Users, Coins, RotateCw, X, Fingerprint, ShieldMinus, ThumbsUp,
+} from 'lucide-react'
 import { useApp } from '../store/AppStore'
-import { Avatar, GradientBox, Chip, EmptyState, Button, Modal, Skeleton, HOST_STATUS } from '../components/ui'
+import { Avatar, GradientBox, Chip, EmptyState, Button, Skeleton, HOST_STATUS } from '../components/ui'
 import { hostsApi, meApi, ApiError } from '../lib/api'
 import { normalizeHostList } from '../lib/normalize'
 import { userName } from '../lib/format'
@@ -252,21 +255,74 @@ function CardMedia({ c, from, to, seed }) {
   )
 }
 
+// "Safety First" sheet shown before every call: the in-call rules, then one
+// button per call type with its own per-minute rate. Slides up from the
+// bottom on phones; a centred card on wider screens.
+const SAFETY_RULES = [
+  [Fingerprint, 'In-App Experience Only', 'No sharing personal phone numbers or social handles.'],
+  [ShieldMinus, 'Privacy & Security First', 'Never disclose financial details. Report any requests immediately.'],
+  [ThumbsUp, 'Respectful Conversations', 'Zero tolerance for harassment, hate speech, or explicit material.'],
+]
+
 export function CallModal({ creator, onClose, onStart }) {
+  useEffect(() => {
+    if (!creator) return
+    const h = (e) => e.key === 'Escape' && onClose?.()
+    window.addEventListener('keydown', h)
+    return () => window.removeEventListener('keydown', h)
+  }, [creator, onClose])
   if (!creator) return null
-  return (
-    <Modal open onClose={onClose} title={`Call ${creator.name}`}>
-      <div className="flex gap-3">
-        <Button variant="outline" className="flex-1 py-3" onClick={() => onStart('voice')}>
-          <Phone size={16} /> Audio Call
-        </Button>
-        <Button className="flex-1 py-3" onClick={() => onStart('video')}>
-          <Video size={16} /> Video Call
-        </Button>
+  const rupees = (p) => Math.round((p || 0) / 100)
+  const videoRate = rupees(creator.ratePaise)
+  const voiceRate = rupees(creator.voiceRatePaise || creator.ratePaise)
+  return createPortal(
+    <div className="fixed inset-0 z-[110] flex items-end justify-center sm:items-center sm:p-4">
+      <div className="absolute inset-0 animate-fadeIn bg-black/50 backdrop-blur-sm" onClick={onClose} />
+      <div
+        role="dialog"
+        aria-label={`Call ${creator.name}`}
+        className="relative w-full max-w-md animate-sheetUp rounded-t-[28px] border border-line bg-card px-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] pt-5 shadow-2xl sm:rounded-[28px]"
+      >
+        <div className="flex items-center justify-between">
+          <span className="flex items-center gap-2 rounded-full border border-brand-200 bg-brand-50 px-3.5 py-1.5 text-[13px] font-bold uppercase tracking-[0.12em] text-brand dark:bg-brand/15">
+            <span className="h-1.5 w-1.5 rounded-full bg-brand" /> Safety first
+          </span>
+          <button onClick={onClose} aria-label="Close" className="grid h-10 w-10 place-items-center rounded-full bg-gray-100 text-ink hover:bg-gray-200 dark:bg-white/10 dark:hover:bg-white/15">
+            <X size={18} />
+          </button>
+        </div>
+
+        <div className="mt-4 space-y-2.5">
+          {SAFETY_RULES.map(([Icon, title, text]) => (
+            <div key={title} className="flex items-center gap-3.5 rounded-2xl border border-line bg-gray-50 p-3.5 dark:bg-white/5">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-brand text-white"><Icon size={20} /></span>
+              <span className="min-w-0">
+                <span className="block text-[15px] font-bold text-ink">{title}</span>
+                <span className="block text-[13px] leading-snug text-subtle">{text}</span>
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-4 grid grid-cols-2 gap-3">
+          <RateButton icon={<Phone size={18} />} label="Audio call" rate={voiceRate} onClick={() => onStart('voice')} />
+          <RateButton icon={<Video size={18} />} label="Video call" rate={videoRate} onClick={() => onStart('video')} />
+        </div>
       </div>
-      <p className="mt-3 rounded-xl bg-brand-50 p-3 text-[12px] leading-relaxed text-brand dark:bg-brand/15">
-        🛡️ Calls are billed at ₹{Math.round((creator.ratePaise || 0) / 100)}/min and may be reviewed for safety.
-      </p>
-    </Modal>
+    </div>,
+    document.body,
+  )
+}
+
+function RateButton({ icon, label, rate, onClick }) {
+  return (
+    <button
+      onClick={onClick}
+      aria-label={`${label}, ₹${rate} per minute`}
+      className="flex items-center justify-between gap-2 rounded-2xl bg-brand p-2.5 text-white shadow-lg shadow-brand/25 transition hover:bg-brand-600 active:scale-[0.98]"
+    >
+      <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/15">{icon}</span>
+      <span className="rounded-xl bg-white/15 px-3 py-2 text-[13px]"><b className="text-[17px]">₹{rate}</b>/min</span>
+    </button>
   )
 }

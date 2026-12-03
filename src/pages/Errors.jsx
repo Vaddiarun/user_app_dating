@@ -30,7 +30,7 @@ export function Offline() {
         <WifiOff size={30} />
       </span>
       <h1 className="mt-4 text-[20px] font-bold text-ink">You're offline</h1>
-      <p className="mt-2 text-[14px] leading-relaxed text-subtle">Check your connection. Vibe will refresh automatically once you're back online.</p>
+      <p className="mt-2 text-[14px] leading-relaxed text-subtle">Check your connection. The Benching will refresh automatically once you're back online.</p>
       <Button variant="outline" className="mt-5 w-full py-3" onClick={() => nav(0)}><RotateCw size={16} /> Try again</Button>
     </Center>
   )

@@ -330,7 +330,7 @@ export function Vip() {
       </button>
       <div className="rounded-2xl p-5 text-white" style={{ background: 'linear-gradient(135deg,#6a3fd0,#9a6fe6)' }}>
         <p className="flex items-center gap-1.5 text-[17px] font-bold">👑 {state.user?.isVipActive ? 'You are a VIP' : 'Unlock Your VIP Experience'}</p>
-        <p className="mt-1.5 text-[13px] text-white/85">Better rates, unlimited access and priority everywhere on Vibe.</p>
+        <p className="mt-1.5 text-[13px] text-white/85">Better rates, unlimited access and priority everywhere on The Benching.</p>
       </div>
       <p className="mt-5 text-[12px] font-bold uppercase tracking-wide text-subtle">VIP benefits</p>
       <Card className="mt-1 divide-y divide-line">
@@ -499,10 +499,10 @@ export function About() {
     <Sub title="About Us">
       <div className="flex flex-col items-center text-center">
         <span className="grid h-16 w-16 place-items-center rounded-2xl bg-brand text-white text-2xl">✦</span>
-        <p className="mt-3 text-[20px] font-bold text-ink">About Vibe</p>
+        <p className="mt-3 text-[20px] font-bold text-ink">About The Benching</p>
       </div>
       <p className="mt-4 text-[13px] leading-relaxed text-subtle">
-        Vibe connects people with creators through live video calls, real-time chat, and live broadcasts — genuine connections in the moment, not messages left on read.
+        The Benching connects people with creators through live video calls, real-time chat, and live broadcasts — genuine connections in the moment, not messages left on read.
       </p>
       <p className="mt-4 text-[12px] font-bold uppercase tracking-wide text-subtle">What we offer</p>
       <Card className="mt-2 divide-y divide-line">

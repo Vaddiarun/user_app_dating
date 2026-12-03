@@ -43,6 +43,7 @@ export default {
           '0%': { transform: 'translateY(10px)', opacity: '0' },
           '100%': { transform: 'translateY(0)', opacity: '1' },
         },
+        sheetUp: { from: { transform: 'translateY(100%)' }, to: { transform: 'translateY(0)' } },
         fadeIn: {
           '0%': { opacity: '0' },
           '100%': { opacity: '1' },
@@ -65,6 +66,7 @@ export default {
         slideUp: 'slideUp .18s ease-out',
         splashPop: 'splashPop .55s cubic-bezier(.34,1.56,.64,1) both',
         splashFadeUp: 'splashFadeUp .5s ease-out both',
+        sheetUp: 'sheetUp .28s cubic-bezier(.32,.72,0,1) both',
         fadeIn: 'fadeIn .4s ease-out both',
         ringPulse: 'ringPulse 2.2s cubic-bezier(0.4,0,0.6,1) infinite',
         breathe: 'breathe 2.4s ease-in-out infinite',

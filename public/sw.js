@@ -1,4 +1,4 @@
-// Vibe service worker — makes the site installable as an app and lets it open offline.
+// The Benching service worker — makes the site installable as an app and lets it open offline.
 // Deliberately minimal: it only ever handles this site's own GET requests. The API, Firebase,
 // Cashfree, Agora and everything else on another origin go straight to the network untouched,
 // so logins, payments and calls behave exactly as in the browser.

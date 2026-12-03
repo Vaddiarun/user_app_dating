@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Vibe — Real conversations with creators",
-  "short_name": "Vibe",
+  "name": "The Benching — Real conversations with creators",
+  "short_name": "The Benching",
   "description": "Chat, voice and video call creators, and watch them live.",
   "start_url": "/?source=pwa",
   "scope": "/",
